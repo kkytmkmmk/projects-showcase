@@ -22,6 +22,7 @@ CATEGORIES = {
     'Anime Note': '趣味を記録する', 'MF Dashboard': '暮らしを確かめる',
     '雀卓ノート': '遊ぶ・練習する', 'Quiz Note': '遊ぶ・学ぶ',
     '住まいウォッチ': '暮らしを確かめる',
+    'Cooking Note': '料理と食費を整える',
 }
 
 
