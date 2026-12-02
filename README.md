@@ -4,6 +4,8 @@ ChatGPTやCodexと相談しながらつくっている、個人用Webアプリ�
 
 ニュースをまとめて確認したり、趣味の記録をつけたり、ちょっとした不便を減らすための道具です。
 
+[公開の紹介サイトを見る](https://kkytmkmmk.github.io/projects-showcase/)
+
 ## 会話からアイデアを見つけ、使える道具にする
 
 **ChatGPTで相談する → Idea Boxに残す → Codexでつくる → 使って見直す**
