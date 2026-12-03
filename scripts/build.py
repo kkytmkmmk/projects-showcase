@@ -8,8 +8,10 @@ from pathlib import Path
 import re
 import struct
 import unicodedata
+from diagram_assets import write_svgs, render_diagram
 
 ROOT = Path(__file__).resolve().parent.parent
+write_svgs(ROOT)
 PAGES = [
     ('README.md', 'index.html', 'つくったもの', '概要', '日常の道具と趣味のアプリ'),
     ('development-notes.md', 'notes.html', '開発メモ', '開発メモ', 'つくってわかったこと'),
@@ -47,6 +49,9 @@ def section_id(title):
 
 
 def figure(line):
+    diagram = re.fullmatch(r'!\[([^\]]+)\]\((diagrams/[a-z-]+\.svg)\)', line)
+    if diagram:
+        return render_diagram(ROOT, diagram[2], diagram[1])
     match = re.fullmatch(r'!\[([^\]]+)\]\((images/[A-Za-z0-9._-]+)\)', line)
     assert match, line
     caption, path = match.groups()
@@ -163,4 +168,4 @@ for source, target, label, kind, subtitle in PAGES:
     pager = '<a class="next-page" href="' + following[1] + '"><span>続けて読む</span><strong>' + following[2] + '</strong><span aria-hidden="true">↗</span></a>'
     page = '<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src \'self\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><title>' + escape(title) + '</title><meta name="description" content="個人用Webアプリの紹介と開発メモ。無料枠、AI APIに依存しない処理、テストや配信の考え方をまとめています。"><link rel="stylesheet" href="style.css"></head><body class="' + page_class + '"><a class="skip" href="#content">本文へ</a><header class="masthead"><a class="site-name" href="index.html"><span class="site-mark" aria-hidden="true">つ</span><span>自作アプリと<br>開発の記録</span></a><nav class="page-nav" aria-label="ページ移動">' + nav + '</nav></header><main id="content">' + hero + content + pager + '</main><footer><p>掲載画像と数値は紹介・検証用のデモです。</p><a href="https://github.com/kkytmkmmk/projects-showcase#readme" rel="noreferrer">GitHubで原稿を読む <span aria-hidden="true">↗</span></a></footer></body></html>\n'
     (ROOT / target).write_text(page, encoding='utf-8', newline='\n')
-print('Built overview, development notes and technical notes.')
+print('Built overview, development notes, technical notes and local diagram SVGs.')
