@@ -56,8 +56,9 @@ def write_svgs(root):
         extra = 40 if data.get('return') else 0
         note_lines = wrap(data['note'], 118)
         height = 150 + len(data['lanes']) * lane_height + extra + 32 * len(note_lines) + 25
+        description = '。'.join((lane.get('label', '') + '：' if lane.get('label') else '') + ' → '.join(step['title'] + '：' + step['detail'] for step in lane['steps']) for lane in data['lanes']) + '。' + data['note']
         parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-                 '<title id="title">' + escape(data['title']) + '</title><desc id="desc">' + escape(data['note']) + '</desc>',
+                 '<title id="title">' + escape(data['title']) + '</title><desc id="desc">' + escape(description) + '</desc>',
                  '<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Yu Gothic",Meiryo,sans-serif}svg{background:#f6f4ee}</style>',
                  f'<rect width="{width}" height="{height}" fill="#f6f4ee"/>',
                  '<path d="M44 30h30" stroke="#a7552d"/>',

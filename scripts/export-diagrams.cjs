@@ -22,8 +22,9 @@ const allowed = new Set(keys.map(key => '/diagrams/' + key + '.svg'));
   });
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   const origin = 'http://127.0.0.1:' + server.address().port;
-  const browser = await chromium.launch({ headless: true, ...(process.env.SHOWCASE_BROWSER_CHANNEL ? { channel: process.env.SHOWCASE_BROWSER_CHANNEL } : {}) });
+  let browser;
   try {
+    browser = await chromium.launch({ headless: true, ...(process.env.SHOWCASE_BROWSER_CHANNEL ? { channel: process.env.SHOWCASE_BROWSER_CHANNEL } : {}) });
     for (const key of keys) {
       const context = await browser.newContext({ viewport: { width: 1240, height: 1000 }, deviceScaleFactor: 1.5, serviceWorkers: 'block' });
       const blocked = [], errors = [];
@@ -53,5 +54,5 @@ const allowed = new Set(keys.map(key => '/diagrams/' + key + '.svg'));
       } finally { await context.close(); }
     }
     console.log('Exported ' + keys.length + ' public diagram PNGs in isolated contexts; external requests 0.');
-  } finally { await browser.close(); await new Promise(done => server.close(done)); }
+  } finally { await browser?.close(); await new Promise(done => server.close(done)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
